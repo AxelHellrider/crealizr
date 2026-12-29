@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Input } from "@/app/components/atoms/Input";
 import { Select } from "@/app/components/atoms/Select";
 import { SubLabel } from "@/app/components/atoms/SubLabel";
@@ -53,6 +54,7 @@ const EXAMPLE_ITEMS = [
 
 export default function ItemCreatorPage() {
     const t = useTranslations("artifactForge");
+    const locale = useLocale();
     const outputRef = useRef<HTMLDivElement>(null);
 
     const {
@@ -72,7 +74,7 @@ export default function ItemCreatorPage() {
     return (
         <PageSection>
             <PageHeader title={t("title")} description={t("description")}>
-                <a href="/artifact-forge/docs" className="ui-link text-sm italic">{t("viewDocs")}</a>
+                <Link href={`/${locale}/artifact-forge/docs`} scroll={false} className="ui-link text-sm italic">{t("viewDocs")}</Link>
             </PageHeader>
 
             <Card className="p-6 border-gold/10">
@@ -234,7 +236,7 @@ export default function ItemCreatorPage() {
             <p className="text-xs text-muted italic text-center">{t("baselineNote")}</p>
 
             <div className="hidden lg:block pt-4">
-                <a href="/artifact-forge/docs" className="ui-link text-sm italic inline-flex justify-center w-full">{t("viewDocs")}</a>
+                <Link href={`/${locale}/artifact-forge/docs`} scroll={false} className="ui-link text-sm italic inline-flex justify-center w-full">{t("viewDocs")}</Link>
             </div>
         </PageSection>
     );

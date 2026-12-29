@@ -29,6 +29,9 @@ All notable changes are documented here. Versioning follows [Semantic Versioning
 - Docs corrected to stop implying CR Match mode's target-CR formula comes from the DMG — it's CRealizr's own simplified heuristic, not a printed table.
 
 ### Fixed
+- Language switching no longer loses your place or your language. The switcher keeps the current query string and anchor (a deep link like `/en/encounter-builder?partySize=5` survives the swap), and it writes the `NEXT_LOCALE` cookie that next-intl only refreshes on its own detection redirects — a stale cookie was sending visitors back to their previous language whenever a URL arrived without a locale segment.
+- Every internal link now carries the locale prefix. The Monster Scaler and Artifact Forge "view docs" links (`/monster-scaler/docs`, `/artifact-forge/docs`) pointed at unprefixed paths, so each click cost an extra middleware redirect and could land on the wrong language; the Artifact Forge ones were plain anchors, forcing a full document reload instead of a client-side navigation. One request per click now, in the language you picked.
+- The middleware records the language actually being browsed, so external or legacy URLs without a locale segment resolve to it instead of to the visitor's `Accept-Language`.
 - Death saves weren't clearing when a downed combatant regained HP, so a later drop back to 0 resumed from stale pips instead of a fresh set.
 
 ---

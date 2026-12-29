@@ -27,7 +27,23 @@ export default function proxy(request: NextRequest) {
     return NextResponse.rewrite(url, { request: { headers } });
   }
 
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+
+  // next-intl only writes NEXT_LOCALE when it redirects on locale detection,
+  // so a visitor who lands on /de and then follows a URL without a locale
+  // segment gets sent back to their Accept-Language locale instead. Recording
+  // the locale of every prefixed request keeps detection aligned with the
+  // language actually being browsed.
+  const pathnameLocale = request.nextUrl.pathname.split('/')[1];
+  if (locales.includes(pathnameLocale as (typeof locales)[number])) {
+    response.cookies.set('NEXT_LOCALE', pathnameLocale, {
+      path: '/',
+      maxAge: 31536000,
+      sameSite: 'lax',
+    });
+  }
+
+  return response;
 }
 
 export const config = {

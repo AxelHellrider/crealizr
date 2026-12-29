@@ -287,3 +287,48 @@ test.describe("My Bestiary", () => {
         await expect(card).not.toBeVisible({ timeout: 5_000 });
     });
 });
+
+// ---------------------------------------------------------------------------
+// Locale switching – links must stay in the chosen language
+// ---------------------------------------------------------------------------
+
+test.describe("Locale switching", () => {
+    test("switching keeps the current page and its query string", async ({ page }) => {
+        await page.goto("/en/encounter-builder?partySize=5&avgLevel=7");
+        await page.selectOption('select[aria-label="Select language"]', "el");
+        await expect(page).toHaveURL(/\/el\/encounter-builder\?partySize=5&avgLevel=7/);
+    });
+
+    test("docs links stay in the selected language", async ({ page }) => {
+        await page.goto("/en/monster-scaler");
+        await page.selectOption('select[aria-label="Select language"]', "el");
+        await expect(page).toHaveURL(/\/el\/monster-scaler/);
+
+        await page.locator('a[href="/el/monster-scaler/docs"]').first().click();
+        await expect(page).toHaveURL(/\/el\/monster-scaler\/docs/);
+    });
+
+    test("artifact forge docs link is locale-aware and client-side", async ({ page }) => {
+        await page.goto("/en/artifact-forge");
+        await page.selectOption('select[aria-label="Select language"]', "de");
+        await expect(page).toHaveURL(/\/de\/artifact-forge/);
+
+        // Client-side navigation must not trigger a document reload.
+        await page.evaluate(() => { (window as unknown as { noReload: boolean }).noReload = true; });
+        await page.locator('a[href="/de/artifact-forge/docs"]').first().click();
+        await expect(page).toHaveURL(/\/de\/artifact-forge\/docs/);
+        expect(await page.evaluate(() => (window as unknown as { noReload?: boolean }).noReload)).toBe(true);
+    });
+
+    test("random locale-less URL resolves to the language being browsed", async ({ page, context }) => {
+        await page.goto("/el/privacy");
+        await expect(page).toHaveURL(/\/el\/privacy/);
+
+        // Legacy/external links can arrive without a locale segment; the
+        // middleware must resolve them against the browsed language, not
+        // the visitor's Accept-Language.
+        const response = await context.request.get("/monster-scaler/docs", { maxRedirects: 0 });
+        expect(response.status()).toBe(307);
+        expect(response.headers()["location"]).toContain("/el/monster-scaler/docs");
+    });
+});
