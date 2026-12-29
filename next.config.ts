@@ -4,6 +4,53 @@ import { withSerwist } from "@serwist/turbopack";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+const isDev = process.env.NODE_ENV !== "production";
+
+// Everything the app loads from third parties: Google Tag Manager / Analytics
+// (consent-gated GTM) and Cloudflare Turnstile (contact captcha).
+const GOOGLE_SCRIPT_SRC = ["https://www.googletagmanager.com", "https://www.google-analytics.com"];
+const GOOGLE_CONNECT_SRC = [
+    "https://www.googletagmanager.com",
+    "https://www.google-analytics.com",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    // GA4 beacons are also sent to www.google.com/g/collect.
+    "https://www.google.com",
+];
+const TURNSTILE_SRC = "https://challenges.cloudflare.com";
+
+const contentSecurityPolicy = [
+    "default-src 'self'",
+    // Next.js hydrates through inline bootstrap scripts and GTM injects its own;
+    // without a nonce pipeline both require 'unsafe-inline'. Dev additionally
+    // needs 'unsafe-eval' for React Refresh.
+    `script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' " : ""}${[...GOOGLE_SCRIPT_SRC, TURNSTILE_SRC].join(" ")}`,
+    "style-src 'self' 'unsafe-inline'",
+    // data:/blob: for Konva canvases and the PNG/PDF export pipeline.
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data:",
+    `connect-src 'self' ${[...GOOGLE_CONNECT_SRC, TURNSTILE_SRC].join(" ")}${isDev ? " ws: wss:" : ""}`,
+    `frame-src ${TURNSTILE_SRC} https://www.googletagmanager.com`,
+    "worker-src 'self' blob:",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+].join("; ");
+
+const securityHeaders = [
+    { key: "Content-Security-Policy", value: contentSecurityPolicy },
+    { key: "X-Content-Type-Options", value: "nosniff" },
+    { key: "X-Frame-Options", value: "SAMEORIGIN" },
+    { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+    { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+    { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+    // Only meaningful over HTTPS; the sandbox/local dev server is plain HTTP.
+    ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
+];
+
 const nextConfig: NextConfig = {
     // React Compiler: on in production, opt-in in dev via env var
     reactCompiler: process.env.NODE_ENV === "production" || process.env.REACT_COMPILER === "true",
@@ -40,6 +87,10 @@ const nextConfig: NextConfig = {
         // likely to change without a filename bump.
         const longCache = "public, max-age=31536000, immutable";
         return [
+            {
+                source: "/:path*",
+                headers: securityHeaders,
+            },
             {
                 source: "/icons/:path*",
                 headers: [{ key: "Cache-Control", value: longCache }],

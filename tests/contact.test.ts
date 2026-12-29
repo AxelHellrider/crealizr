@@ -161,4 +161,45 @@ describe("contact api validation and credibility", () => {
     expect(limited.status).toBe(429);
     expect(body.error).toMatch(/too many requests/i);
   });
+
+  it("rejects cross-site posts", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(10_000);
+    const payload: ContactPayload = {
+      name: "Alice DM",
+      email: "alice@example.com",
+      message: "Hello",
+      startedAt: 8_000,
+      company: "",
+    };
+
+    const crossOrigin = await POST(
+      makeRequest(payload, { "x-forwarded-for": "203.0.113.11", origin: "https://evil.example" })
+    );
+    expect(crossOrigin.status).toBe(403);
+
+    const formPost = await POST(
+      makeRequest(payload, {
+        "x-forwarded-for": "203.0.113.12",
+        "content-type": "text/plain",
+      })
+    );
+    expect(formPost.status).toBe(403);
+  });
+
+  it("accepts same-origin posts", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(10_000);
+    const payload: ContactPayload = {
+      name: "Alice DM",
+      email: "alice@example.com",
+      message: "Hello",
+      startedAt: 8_000,
+      company: "",
+    };
+
+    const response = await POST(
+      makeRequest(payload, { "x-forwarded-for": "203.0.113.13", origin: "http://localhost" })
+    );
+
+    expect(response.status).toBe(200);
+  });
 });

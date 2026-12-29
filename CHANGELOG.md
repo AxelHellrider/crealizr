@@ -9,6 +9,12 @@ All notable changes are documented here. Versioning follows [Semantic Versioning
 
 ## [Unreleased]
 
+### Security
+- Patched every advisory reported by `npm audit` (was 30: 6 critical, 14 high, 9 moderate, 1 low) — now clean. Runtime upgrades: `jspdf` 3 → 4.2.1 (client-side PDF export), `nodemailer` 8 → 11.4.1 (contact form transport: MIME/addressparser header-injection and SMTP reply-parsing DoS fixes), `next` 16.4.5 → 16.5.3 with `eslint-config-next` and `@next/third-parties` aligned to it. Tooling upgraded off the vulnerable `vitest` 2 / `vite` chain to `vitest` 5.1.2 + `vite` 8.4.6, and `esbuild` is now an explicit devDependency (it is a peer of `@serwist/turbopack` and was previously only present by accident through vitest).
+- Added a `semver` npm `override` (7.8.6) for `@serwist/next` and `@serwist/turbopack`, which pin the ReDoS-affected 7.8.5 exactly; both remain on their latest release.
+- Response headers hardened (`next.config.ts`): Content-Security-Policy, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and COOP/CORP. The CSP allowlists only the third parties the app actually loads (GTM/Analytics, Cloudflare Turnstile).
+- `engines.node` widened to `>=20 <=24.x` so deploys on Node 24 (current Hostinger default) install without EBADENGINE noise.
+
 ### Added
 - **Combat Tracker (Battle Mode)** — the Encounter Builder now has a full prep-vs-execute flow. **Start Encounter** seeds an initiative tracker from the map's party/enemy nodes and switches the battlefield into fullscreen Battle Mode automatically.
   - Enemy combatants get a real monster auto-assigned from the current ruleset's catalog (official + your homebrew), pulling in AC, max HP, DEX modifier, and a collapsible actions list instead of staying CR-abstract.

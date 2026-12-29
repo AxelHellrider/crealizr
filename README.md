@@ -31,7 +31,7 @@ npm install
 npm run dev          # start the dev server
 ```
 
-Requires Node `>=20 <=22.x`.
+Requires Node `>=20 <=24.x`.
 
 ### Scripts
 

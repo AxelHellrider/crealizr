@@ -47,6 +47,27 @@ function getClientKey(request: NextRequest): string {
   return `${ip}:${userAgent.slice(0, 80)}`;
 }
 
+/**
+ * Rejects cross-site form posts. A plain HTML form can't send
+ * application/json, so requiring it plus a same-origin (or absent) Origin
+ * blocks the browser-driven spam/CSRF path without affecting real clients.
+ */
+function isCrossSiteRequest(request: NextRequest): boolean {
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) return true;
+
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+
+  const host = request.headers.get("host") || new URL(request.url).host;
+
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
+}
+
 function evictExpiredBuckets(): void {
   const now = Date.now();
   for (const [key, bucket] of globalRateBuckets) {
@@ -210,6 +231,10 @@ async function sendContactEmail(payload: Required<Pick<ContactPayload, "name" | 
 }
 
 export async function POST(request: NextRequest) {
+  if (isCrossSiteRequest(request)) {
+    return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  }
+
   const key = getClientKey(request);
 
   if (isRateLimited(key)) {
