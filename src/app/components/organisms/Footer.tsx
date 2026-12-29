@@ -52,12 +52,16 @@ export default function Footer() {
                         v{version} · {t("footer.versionNote")}
                     </p>
                     <nav className="flex flex-wrap gap-4 text-xs">
+                        <Link href={`/${locale}/about`} scroll={false} className="ui-link transition hover:text-gold">{t("nav.about")}</Link>
+                        <Link href={`/${locale}/contact`} scroll={false} className="ui-link transition hover:text-gold">{t("nav.contact")}</Link>
                         <Link href={`/${locale}/terms`} scroll={false} className="ui-link transition hover:text-gold">{t("terms.title")}</Link>
                         <Link href={`/${locale}/disclaimer`} scroll={false} className="ui-link transition hover:text-gold">{t("disclaimer.title")}</Link>
                         <Link href={`/${locale}/privacy`} scroll={false} className="ui-link transition hover:text-gold">{t("privacy.title")}</Link>
                         <button type="button" onClick={openPreferences} className="ui-link transition hover:text-gold">{t("cookieBanner.manage")}</button>
                     </nav>
                     <p className="text-xs text-muted">
+                        <a href="mailto:contact@crealizr.net" className="ui-link transition hover:text-gold">contact@crealizr.net</a>
+                        {" · "}
                         {t("footer.copyright", { year: new Date().getFullYear() })}
                     </p>
                 </div>

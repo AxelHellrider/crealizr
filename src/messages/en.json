@@ -6,7 +6,8 @@
     "travelEncounters": "Travel Encounters",
     "artifactForge": "Artifact Forge",
     "contact": "Contact",
-    "myMonsters": "My Bestiary"
+    "myMonsters": "My Bestiary",
+    "about": "About"
   },
   "sidebar": {
     "language": "Language",
@@ -744,5 +745,50 @@
       }
     ],
     "note": "All fields follow D&D 5e conventions. Use this page as a reference when building your homebrew library."
+  },
+  "about": {
+    "title": "About CRealizr",
+    "description": "Who builds CRealizr, what it does, and how it handles your data.",
+    "updated": "Last updated: December 29, 2026",
+    "sections": [
+      {
+        "heading": "1. What CRealizr Is",
+        "body": [
+          "CRealizr is a free, browser-based toolkit for Dungeon Masters running Dungeons &amp; Dragons 5th edition. It builds balanced encounters, scales monster stat blocks by challenge rating, generates travel encounters, forges magic items, and keeps a bestiary of homebrew monsters.",
+          "Every calculation is deterministic and follows the published 5e rules, for both the 2014 and the 2024 ruleset. No language model is involved in the maths, and no account is required."
+        ]
+      },
+      {
+        "heading": "2. Who Runs It",
+        "body": [
+          "CRealizr is an independent, fan-made project maintained by a Dungeon Master who got tired of doing CR arithmetic mid-session. It is not affiliated with, endorsed by, or sponsored by Wizards of the Coast.",
+          "For bugs, feature requests, licensing questions or anything else, write to <a class=\"ui-link\" href=\"mailto:contact@crealizr.net\">contact@crealizr.net</a>."
+        ]
+      },
+      {
+        "heading": "3. The Tools",
+        "body": [
+          "<a class=\"ui-link\" href=\"/en/encounter-builder\">Encounter Builder</a> balances combat against an XP budget with a live hex battlefield.",
+          "<a class=\"ui-link\" href=\"/en/monster-scaler\">Monster Scaler</a> moves a stat block to a target challenge rating.",
+          "<a class=\"ui-link\" href=\"/en/travel-encounters\">Travel Encounters</a> generates road and wilderness encounters by terrain.",
+          "<a class=\"ui-link\" href=\"/en/artifact-forge\">Artifact Forge</a> creates magic items with balanced rarity and properties.",
+          "<a class=\"ui-link\" href=\"/en/my-monsters\">My Bestiary</a> stores the monsters you write yourself."
+        ]
+      },
+      {
+        "heading": "4. Languages and Data",
+        "body": [
+          "The interface is available in English, Greek, Russian, German, French and Italian. Every page has a locale-prefixed URL, for example <code>/en</code> and <code>/de</code>.",
+          "Your bestiary and encounter state live in your browser's local storage: they are not uploaded anywhere. The contact form sends your message to us by email, and analytics load only after you give consent. See the <a class=\"ui-link\" href=\"/en/privacy\">privacy policy</a> for the full detail."
+        ]
+      },
+      {
+        "heading": "5. Elsewhere",
+        "body": [
+          "Instagram: <a class=\"ui-link\" href=\"https://www.instagram.com/crealizr.dnd\" rel=\"noreferrer\">crealizr.dnd</a> &middot; GitHub: <a class=\"ui-link\" href=\"https://github.com/AxelHellrider\" rel=\"noreferrer\">AxelHellrider</a>.",
+          "Agents and crawlers: <a class=\"ui-link\" href=\"/llms.txt\">llms.txt</a>, <a class=\"ui-link\" href=\"/sitemap.xml\">sitemap</a>, <a class=\"ui-link\" href=\"/robots.txt\">robots.txt</a>. Send <code>Accept: text/markdown</code> to any page for a Markdown version."
+        ]
+      }
+    ]
   }
 }

@@ -1,6 +1,8 @@
 import {Metadata} from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { SeoJsonLd } from "@/app/components/atoms/SeoJsonLd";
+import { toolListJsonLd } from "@/app/lib/seo";
 
 import { Button } from "@/app/components/atoms/Button";
 import { StatScalePreview } from "@/app/components/molecules/StatScalePreview";
@@ -194,6 +196,14 @@ export default async function Home({params}: {params: Promise<{locale: string}>}
 
   return (
     <div className="flex flex-col gap-16 lg:gap-20">
+      <SeoJsonLd
+        locale={locale}
+        path="/"
+        title={`CRealizr — ${t("home.hero.title")}`}
+        description={t("home.hero.welcomeBlurb")}
+        type="WebPage"
+        extra={[toolListJsonLd(locale)]}
+      />
       {/* Hero Section — the banners themselves are the hero, auto-rotating indefinitely */}
       <section className="relative glass-panel fantasy-border lg:border-x-0 lg:border-t-0">
         <h1 className="sr-only">{t("home.hero.title")}</h1>

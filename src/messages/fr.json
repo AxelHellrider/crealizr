@@ -6,7 +6,8 @@
     "travelEncounters": "Rencontres de voyage",
     "artifactForge": "Forge d’artefacts",
     "contact": "Contact",
-    "myMonsters": "My Bestiary"
+    "myMonsters": "My Bestiary",
+    "about": "À propos"
   },
   "sidebar": {
     "language": "Langue",
@@ -744,5 +745,50 @@
       }
     ],
     "note": "Tous les champs suivent les conventions D&D 5e. Utilisez cette page comme référence lors de la construction de votre bibliothèque personnalisée."
+  },
+  "about": {
+    "title": "À propos de CRealizr",
+    "description": "Qui fait CRealizr, ce qu'il propose et comment il traite vos données.",
+    "updated": "Dernière mise à jour : 29 décembre 2026",
+    "sections": [
+      {
+        "heading": "1. Ce qu'est CRealizr",
+        "body": [
+          "CRealizr est un outil gratuit dans le navigateur pour les maîtres de donjon de Donjons &amp; Dragons 5e. Il construit des rencontres équilibrées, met à l'échelle les blocs de statistiques selon le facteur de puissance, génère des rencontres de voyage, forge des objets magiques et tient un bestiaire de vos monstres.",
+          "Chaque calcul est déterministe et suit les règles officielles 5e, pour les éditions 2014 et 2024. Aucun modèle de langage n'intervient dans les calculs, et aucun compte n'est requis."
+        ]
+      },
+      {
+        "heading": "2. Qui le maintient",
+        "body": [
+          "CRealizr est un projet indépendant, réalisé par des passionnés et maintenu par un maître de donjon. Il n'est ni affilié, ni approuvé, ni sponsorisé par Wizards of the Coast.",
+          "Bugs, suggestions et toute autre question : <a class=\"ui-link\" href=\"mailto:contact@crealizr.net\">contact@crealizr.net</a>."
+        ]
+      },
+      {
+        "heading": "3. Les outils",
+        "body": [
+          "<a class=\"ui-link\" href=\"/fr/encounter-builder\">Encounter Builder</a> — équilibre les combats avec un budget d'XP et un champ de bataille hexagonal.",
+          "<a class=\"ui-link\" href=\"/fr/monster-scaler\">Monster Scaler</a> — amène un bloc de statistiques à un facteur de puissance cible.",
+          "<a class=\"ui-link\" href=\"/fr/travel-encounters\">Travel Encounters</a> — rencontres de route et de nature selon le terrain.",
+          "<a class=\"ui-link\" href=\"/fr/artifact-forge\">Artifact Forge</a> — objets magiques à la rareté équilibrée.",
+          "<a class=\"ui-link\" href=\"/fr/my-monsters\">My Bestiary</a> — conserve vos propres monstres."
+        ]
+      },
+      {
+        "heading": "4. Langues et données",
+        "body": [
+          "L'interface existe en anglais, grec, russe, allemand, français et italien. Chaque page a une langue dans son URL, par exemple <code>/fr</code>.",
+          "Votre bestiaire et l'état de vos rencontres restent dans le stockage local du navigateur : rien n'est envoyé. Le formulaire de contact envoie votre message par e-mail et les outils de mesure ne se chargent qu'avec votre consentement. Voir la <a class=\"ui-link\" href=\"/fr/privacy\">politique de confidentialité</a>."
+        ]
+      },
+      {
+        "heading": "5. Ailleurs",
+        "body": [
+          "Instagram : <a class=\"ui-link\" href=\"https://www.instagram.com/crealizr.dnd\" rel=\"noreferrer\">crealizr.dnd</a> &middot; GitHub : <a class=\"ui-link\" href=\"https://github.com/AxelHellrider\" rel=\"noreferrer\">AxelHellrider</a>.",
+          "Pour les agents et les robots : <a class=\"ui-link\" href=\"/llms.txt\">llms.txt</a>, <a class=\"ui-link\" href=\"/sitemap.xml\">sitemap</a>, <a class=\"ui-link\" href=\"/robots.txt\">robots.txt</a>."
+        ]
+      }
+    ]
   }
 }

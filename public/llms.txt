@@ -19,8 +19,13 @@ CRealizr is a free browser-based toolkit for Dungeons & Dragons Dungeon Masters.
 - [Artifact Forge docs](https://crealizr.net/en/artifact-forge/docs)
 - [My Monsters docs](https://crealizr.net/en/my-monsters/docs)
 
+- [About CRealizr](https://crealizr.net/en/about): who builds it, what it is not affiliated with, and how to get in touch.
+- [Contact](https://crealizr.net/en/contact): email contact@crealizr.net.
+
 ## Notes
 
 - Available in 6 locales: en, el, ru, de, fr, it (URL-prefixed, e.g. /en, /de).
 - Supports both the 2014 and 2024 D&D 5e rulesets.
 - Sitemap: https://crealizr.net/sitemap.xml
+- Markdown: send `Accept: text/markdown` to any page URL for a Markdown version of that page.
+- MCP server card: https://crealizr.net/.well-known/mcp/server-card.json (JSON-RPC endpoint at /api/mcp).

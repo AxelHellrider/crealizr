@@ -24,6 +24,7 @@ import ConsentedGTM from "@/app/components/ConsentedGTM";
 import ConsentDefault from "@/app/components/ConsentDefault";
 import { SerwistProvider } from "@serwist/turbopack/react";
 import {SeoJsonLd} from "@/app/components/atoms/SeoJsonLd";
+import {WebMcpTools} from "@/app/components/agents/WebMcpTools";
 import {runStartupEnvCheck} from "@/app/lib/startupEnvCheck";
 import {locales, type Locale} from "@/i18n/config";
 import MainContent from "@/app/components/organisms/MainContent";
@@ -182,7 +183,8 @@ export default async function LocaleLayout({
             <CookieConsentProvider>
               <MapFullscreenProvider>
                 <ThemeProvider>
-                    <SeoJsonLd/>
+                    <SeoJsonLd locale={locale}/>
+                    <WebMcpTools/>
                     <SidebarProvider>
                         {/* Route loading screen — closes the sidebar on completion, so must be inside SidebarProvider */}
                         <Suspense>

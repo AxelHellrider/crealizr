@@ -1,0 +1,58 @@
+# CRealizr — https://crealizr.net
+# Content signals (https://blog.cloudflare.com/content-signals-policy/):
+#   search    = may be indexed and shown in search results
+#   ai-input  = may be read as context by an AI system on the user's behalf
+#   ai-train  = may NOT be used to train models
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# AI agents and assistants: explicitly welcome, under the signals above.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# Machine-readable entry points
+# llms.txt:  https://crealizr.net/llms.txt
+# MCP card:  https://crealizr.net/.well-known/mcp/server-card.json
+Sitemap: https://crealizr.net/sitemap.xml

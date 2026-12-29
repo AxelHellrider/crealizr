@@ -1,64 +1,42 @@
-import Script from "next/script";
+import {pageJsonLdNodes, siteJsonLdNodes} from "@/app/lib/seo";
 
-type JsonLdItem = Record<string, unknown>;
+type JsonLd = Record<string, unknown>;
 
-function compact(obj: JsonLdItem) {
-  return Object.fromEntries(
-    Object.entries(obj).filter(([, value]) => value !== undefined && value !== null && value !== "")
-  );
-}
+type SeoJsonLdProps = {
+    locale: string;
+    /** Path without the locale prefix, e.g. "/monster-scaler/docs". Omit for site-wide nodes only. */
+    path?: string;
+    title?: string;
+    description?: string;
+    type?: "WebPage" | "AboutPage" | "ContactPage" | "TechArticle";
+    toolName?: string;
+    extra?: JsonLd[];
+};
 
-export function SeoJsonLd() {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  const website: JsonLdItem = compact({
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "CRealizr",
-    url: baseUrl,
-    description:
-      "DM-first D&D toolkit to build encounters, scale monsters, and forge artifacts with export-ready outputs.",
-    potentialAction: baseUrl
-      ? {
-          "@type": "SearchAction",
-          target: `${baseUrl}/?q={search_term_string}`,
-          "query-input": "required name=search_term_string",
-        }
-      : undefined,
-  });
+/**
+ * Renders one server-side application/ld+json block. Deliberately a plain
+ * `<script>` rather than `next/script`: scripts injected by the Next runtime
+ * are not in the served HTML, so crawlers and agents that read the document
+ * without executing JavaScript saw no structured data at all.
+ */
+export function SeoJsonLd({locale, path, title, description, type, toolName, extra = []}: SeoJsonLdProps) {
+    // The layout owns the site-level nodes, so a page that passes `path` only
+    // contributes its own WebPage/article node instead of repeating them.
+    const nodes: JsonLd[] = path ? [] : [...siteJsonLdNodes(locale)];
 
-  const software: JsonLdItem = compact({
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "CRealizr",
-    applicationCategory: "GameApplication",
-    operatingSystem: "Web",
-    url: baseUrl,
-    description:
-      "Free D&D 5e toolkit for dungeon masters: build balanced encounters with a live hex battlefield, scale monsters by CR, generate travel encounters, and forge magic items. Supports 2014 and 2024 rulesets.",
-    keywords: "D&D encounter builder, monster scaler, 5e DM tools, encounter calculator, CR scaling",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-    featureList: [
-      "Encounter builder with XP budget and CR match modes",
-      "Interactive hex battlefield with AoE hazards and cover rules",
-      "Monster CR scaler with statblock export",
-      "Travel encounter generator by terrain",
-      "Magic item and artifact forge",
-      "Custom homebrew monster library",
-      "D&D 2014 and 2024 ruleset support",
-    ],
-  });
+    if (path && title && description) {
+        nodes.push(...pageJsonLdNodes(locale, path, {title, description, type, toolName}));
+    }
 
-  const data = [website, software];
+    nodes.push(...extra);
 
-  return (
-    <Script
-      id="json-ld"
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e") }}
-    />
-  );
+    const json = JSON.stringify({"@context": "https://schema.org", "@graph": nodes});
+
+    return (
+        <script
+            id={path ? `json-ld${path.replace(/[^a-z0-9]+/gi, "-")}` : "json-ld"}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{__html: json.replace(/</g, "\\u003c")}}
+        />
+    );
 }

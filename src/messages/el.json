@@ -6,7 +6,8 @@
     "travelEncounters": "Συναντήσεις Ταξιδιού",
     "artifactForge": "Κατασκευαστής Μαγικών Αντικειμένων",
     "contact": "Επικοινωνία",
-    "myMonsters": "Το Τερατολόγιο μου"
+    "myMonsters": "Το Τερατολόγιο μου",
+    "about": "Σχετικά"
   },
   "sidebar": {
     "language": "Γλώσσα",
@@ -744,5 +745,50 @@
       }
     ],
     "note": "Όλα τα πεδία ακολουθούν τις συμβάσεις του D&D 5e. Χρησιμοποιήστε αυτή τη σελίδα ως αναφορά κατά τη δημιουργία της homebrew βιβλιοθήκης σας."
+  },
+  "about": {
+    "title": "Σχετικά με το CRealizr",
+    "description": "Ποιος φτιάχνει το CRealizr, τι κάνει και πώς χειρίζεται τα δεδομένα σας.",
+    "updated": "Τελευταία ενημέρωση: 29 Δεκεμβρίου 2026",
+    "sections": [
+      {
+        "heading": "1. Τι είναι το CRealizr",
+        "body": [
+          "Το CRealizr είναι ένα δωρεάν εργαλείο στο πρόγραμμα περιήγησης για Dungeon Masters του Dungeons &amp; Dragons 5ης έκδοσης. Χτίζει ισορροπημένες συναντήσεις, κλιμακώνει stat blocks ανάλογα με το challenge rating, δημιουργεί ταξιδιωτικές συναντήσεις, σφυρηλατεί μαγικά αντικείμενα και κρατά βεστιάριο με δικά σας τέρατα.",
+          "Κάθε υπολογισμός είναι ντετερμινιστικός και ακολουθεί τους επίσημους κανόνες 5e, τόσο του 2014 όσο και του 2024. Κανένα γλωσσικό μοντέλο δεν εμπλέκεται στα μαθηματικά και δεν απαιτείται λογαριασμός."
+        ]
+      },
+      {
+        "heading": "2. Ποιος το συντηρεί",
+        "body": [
+          "Το CRealizr είναι ανεξάρτητο έργο φτιαγμένο από θαυμαστές, που συντηρεί ένας Dungeon Master. Δεν συνδέεται, δεν εγκρίνεται και δεν χορηγείται από τη Wizards of the Coast.",
+          "Για σφάλματα, προτάσεις ή οτιδήποτε άλλο: <a class=\"ui-link\" href=\"mailto:contact@crealizr.net\">contact@crealizr.net</a>."
+        ]
+      },
+      {
+        "heading": "3. Τα εργαλεία",
+        "body": [
+          "<a class=\"ui-link\" href=\"/el/encounter-builder\">Encounter Builder</a> — ισορροπεί μάχες με προϋπολογισμό XP και εξάγωνο πεδίο μάχης.",
+          "<a class=\"ui-link\" href=\"/el/monster-scaler\">Monster Scaler</a> — μεταφέρει ένα stat block σε άλλο challenge rating.",
+          "<a class=\"ui-link\" href=\"/el/travel-encounters\">Travel Encounters</a> — συναντήσεις δρόμου και άγριας φύσης ανά έδαφος.",
+          "<a class=\"ui-link\" href=\"/el/artifact-forge\">Artifact Forge</a> — μαγικά αντικείμενα με ισορροπημένη σπανιότητα.",
+          "<a class=\"ui-link\" href=\"/el/my-monsters\">My Bestiary</a> — αποθηκεύει τα δικά σας τέρατα."
+        ]
+      },
+      {
+        "heading": "4. Γλώσσες και δεδομένα",
+        "body": [
+          "Η διεπαφή είναι διαθέσιμη στα αγγλικά, ελληνικά, ρωσικά, γερμανικά, γαλλικά και ιταλικά. Κάθε σελίδα έχει URL με πρόθεμα γλώσσας, π.χ. <code>/el</code>.",
+          "Το βεστιάριό σας και η κατάσταση των συναντήσεων μένουν στην τοπική αποθήκευση του προγράμματος περιήγησης: δεν ανεβαίνουν πουθενά. Η φόρμα επικοινωνίας στέλνει το μήνυμα με email και τα analytics φορτώνουν μόνο με τη συγκατάθεσή σας. Δείτε την <a class=\"ui-link\" href=\"/el/privacy\">πολιτική απορρήτου</a>."
+        ]
+      },
+      {
+        "heading": "5. Αλλού",
+        "body": [
+          "Instagram: <a class=\"ui-link\" href=\"https://www.instagram.com/crealizr.dnd\" rel=\"noreferrer\">crealizr.dnd</a> &middot; GitHub: <a class=\"ui-link\" href=\"https://github.com/AxelHellrider\" rel=\"noreferrer\">AxelHellrider</a>.",
+          "Για πράκτορες και crawlers: <a class=\"ui-link\" href=\"/llms.txt\">llms.txt</a>, <a class=\"ui-link\" href=\"/sitemap.xml\">sitemap</a>, <a class=\"ui-link\" href=\"/robots.txt\">robots.txt</a>."
+        ]
+      }
+    ]
   }
 }

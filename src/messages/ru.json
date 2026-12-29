@@ -6,7 +6,8 @@
     "travelEncounters": "Встречи в пути",
     "artifactForge": "Кузница артефактов",
     "contact": "Контакты",
-    "myMonsters": "My Bestiary"
+    "myMonsters": "My Bestiary",
+    "about": "О проекте"
   },
   "sidebar": {
     "language": "Язык",
@@ -744,5 +745,50 @@
       }
     ],
     "note": "Все поля следуют соглашениям D&D 5e. Используйте эту страницу как справочник при построении своей библиотеки homebrew."
+  },
+  "about": {
+    "title": "О CRealizr",
+    "description": "Кто делает CRealizr, что он умеет и как обращается с вашими данными.",
+    "updated": "Последнее обновление: 29 декабря 2026",
+    "sections": [
+      {
+        "heading": "1. Что такое CRealizr",
+        "body": [
+          "CRealizr — бесплатный инструмент в браузере для мастеров Dungeons &amp; Dragons 5-й редакции. Он собирает сбалансированные столкновения, масштабирует блоки характеристик по уровню опасности, создаёт дорожные столкновения, куёт магические предметы и хранит бестиарий ваших монстров.",
+          "Все расчёты детерминированы и следуют официальным правилам 5e — редакций 2014 и 2024 года. Языковая модель не участвует в математике, аккаунт не нужен."
+        ]
+      },
+      {
+        "heading": "2. Кто его ведёт",
+        "body": [
+          "CRealizr — независимый фанатский проект, который поддерживает мастер подземелий. Он не связан с Wizards of the Coast и не одобрен ею.",
+          "Ошибки, предложения и любые вопросы: <a class=\"ui-link\" href=\"mailto:contact@crealizr.net\">contact@crealizr.net</a>."
+        ]
+      },
+      {
+        "heading": "3. Инструменты",
+        "body": [
+          "<a class=\"ui-link\" href=\"/ru/encounter-builder\">Encounter Builder</a> — балансирует бой по бюджету XP с гексагональной картой.",
+          "<a class=\"ui-link\" href=\"/ru/monster-scaler\">Monster Scaler</a> — пересчитывает блок характеристик под нужный уровень опасности.",
+          "<a class=\"ui-link\" href=\"/ru/travel-encounters\">Travel Encounters</a> — столкновения в пути по типу местности.",
+          "<a class=\"ui-link\" href=\"/ru/artifact-forge\">Artifact Forge</a> — магические предметы со сбалансированной редкостью.",
+          "<a class=\"ui-link\" href=\"/ru/my-monsters\">My Bestiary</a> — хранит ваших собственных монстров."
+        ]
+      },
+      {
+        "heading": "4. Языки и данные",
+        "body": [
+          "Интерфейс доступен на английском, греческом, русском, немецком, французском и итальянском. У каждой страницы есть URL с префиксом языка, например <code>/ru</code>.",
+          "Бестиарий и состояние столкновений хранятся в локальном хранилище браузера и никуда не отправляются. Форма связи отправляет сообщение по электронной почте, аналитика загружается только с вашего согласия. Подробности — в <a class=\"ui-link\" href=\"/ru/privacy\">политике конфиденциальности</a>."
+        ]
+      },
+      {
+        "heading": "5. Другие ссылки",
+        "body": [
+          "Instagram: <a class=\"ui-link\" href=\"https://www.instagram.com/crealizr.dnd\" rel=\"noreferrer\">crealizr.dnd</a> &middot; GitHub: <a class=\"ui-link\" href=\"https://github.com/AxelHellrider\" rel=\"noreferrer\">AxelHellrider</a>.",
+          "Для агентов и краулеров: <a class=\"ui-link\" href=\"/llms.txt\">llms.txt</a>, <a class=\"ui-link\" href=\"/sitemap.xml\">sitemap</a>, <a class=\"ui-link\" href=\"/robots.txt\">robots.txt</a>."
+        ]
+      }
+    ]
   }
 }

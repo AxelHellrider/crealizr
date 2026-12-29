@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "crealizr/dnd-toolkit",
+  "version": "1.0.0",
+  "title": "CRealizr",
+  "description": "D&D 5e monster index and rules-based calculators for agents \u2014 search the SRD, scale by CR.",
+  "websiteUrl": "https://crealizr.net/",
+  "repository": {
+    "url": "https://github.com/AxelHellrider/crealizr",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://crealizr.net/icons/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://crealizr.net/api/mcp",
+      "supportedProtocolVersions": [
+        "2025-06-18",
+        "2024-11-05"
+      ]
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  }
+}

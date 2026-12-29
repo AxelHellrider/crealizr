@@ -20,6 +20,7 @@ const pages: PageDef[] = [
     { path: "/monster-scaler/docs",    changeFrequency: "monthly", priority: 0.6 },
     { path: "/artifact-forge/docs",    changeFrequency: "monthly", priority: 0.5 },
     { path: "/my-monsters/docs",       changeFrequency: "monthly", priority: 0.5 },
+    { path: "/about",                  changeFrequency: "monthly", priority: 0.5 },
     { path: "/contact",                changeFrequency: "yearly",  priority: 0.3 },
     { path: "/terms",                  changeFrequency: "yearly",  priority: 0.2 },
     { path: "/disclaimer",             changeFrequency: "yearly",  priority: 0.2 },

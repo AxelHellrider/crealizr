@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SeoJsonLd } from "@/app/components/atoms/SeoJsonLd";
 import { ContactForm } from "./ContactForm";
 import { PageSection } from "@/app/components/atoms/PageSection";
 import { PageHeader } from "@/app/components/atoms/PageHeader";
@@ -33,6 +34,13 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const t = await getTranslations();
   return (
     <PageSection>
+      <SeoJsonLd
+        locale={locale}
+        path="/contact"
+        title={t("contact.title")}
+        description={t("contact.description")}
+        type="ContactPage"
+      />
       <PageHeader title={t("contact.title")} description={t("contact.description")} />
 
       <section className="grid gap-6">
