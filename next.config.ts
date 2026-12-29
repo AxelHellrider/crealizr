@@ -63,6 +63,13 @@ const nextConfig: NextConfig = {
         // Next spawned 15 build workers on a small deploy box and the build
         // stalled for 15+ minutes. Cap it; override with BUILD_CPUS.
         cpus: Number(process.env.BUILD_CPUS) || 2,
+        // Turbopack's default runtime talks to its loader/PostCSS workers over
+        // loopback TCP. Sandboxed build environments (Hostinger) refuse those
+        // connections (ECONNREFUSED 127.0.0.1), failing the build. Worker
+        // threads use MessagePorts instead, so nothing needs the network.
+        // Next falls back to child processes on Node >= 24.13.1 (teardown bug),
+        // where the loopback connection is available anyway.
+        turbopackPluginRuntimeStrategy: "workerThreads",
     },
     async redirects() {
         return [
