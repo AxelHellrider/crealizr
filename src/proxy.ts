@@ -15,16 +15,14 @@ export default function proxy(request: NextRequest) {
   // a full extra request/response cycle before any content could render,
   // flagged by PageSpeed Insights as "Avoid multiple page redirects" and
   // contributing to document request latency. Rewriting keeps "/" in the
-  // address bar while routing internally to /en. The custom header lets
-  // generateMetadata (layout.tsx) tell this case apart from a direct visit
-  // to /en, so it can self-canonicalize to "/" instead of pointing at a
-  // different hreflang URL than the one actually in the address bar.
+  // address bar while routing internally to /en. No request header is passed
+  // through: reading one in generateMetadata would opt the whole locale tree
+  // out of static rendering, so "/" canonicalizes to /en like every other
+  // route instead.
   if (request.nextUrl.pathname === '/') {
     const url = request.nextUrl.clone();
     url.pathname = `/${defaultLocale}`;
-    const headers = new Headers(request.headers);
-    headers.set('x-rewritten-from-root', '1');
-    return NextResponse.rewrite(url, { request: { headers } });
+    return NextResponse.rewrite(url);
   }
 
   const response = intlMiddleware(request);
@@ -33,9 +31,13 @@ export default function proxy(request: NextRequest) {
   // so a visitor who lands on /de and then follows a URL without a locale
   // segment gets sent back to their Accept-Language locale instead. Recording
   // the locale of every prefixed request keeps detection aligned with the
-  // language actually being browsed.
+  // language actually being browsed. Only written when it actually changes:
+  // a set-cookie on every response makes the page uncacheable at the CDN.
   const pathnameLocale = request.nextUrl.pathname.split('/')[1];
-  if (locales.includes(pathnameLocale as (typeof locales)[number])) {
+  if (
+    locales.includes(pathnameLocale as (typeof locales)[number]) &&
+    request.cookies.get('NEXT_LOCALE')?.value !== pathnameLocale
+  ) {
     response.cookies.set('NEXT_LOCALE', pathnameLocale, {
       path: '/',
       maxAge: 31536000,

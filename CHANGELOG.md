@@ -9,6 +9,10 @@ All notable changes are documented here. Versioning follows [Semantic Versioning
 
 ## [Unreleased]
 
+### Changed
+- Every content page is now prerendered instead of server-rendered on demand. The locale layout read a request header in `generateMetadata` and next-intl resolved its locale from a header too, which together marked all 96 routes dynamic: every page view ran a full React render on the Node process and no response could be cached. Removing the header read, prerendering the six locales via `generateStaticParams`, calling `setRequestLocale` in the layout and server pages, and wrapping the Encounter Builder's `useSearchParams` in a `Suspense` boundary makes them static output (`x-nextjs-cache: HIT`, `s-maxage=3600`) — a page view is now a file read, and the CDN can hold HTML. One consequence: `/` now canonicalizes to `/en` (it previously self-canonicalized to `/`), since the internal rewrite cannot be detected without the request header. `my-monsters/edit/[id]` and `/api/contact` stay dynamic.
+- The locale cookie is only written when it actually changes, so repeat visits no longer carry a per-response `set-cookie`.
+
 ### Security
 - Patched every advisory reported by `npm audit` (was 30: 6 critical, 14 high, 9 moderate, 1 low) — now clean. Runtime upgrades: `jspdf` 3 → 4.2.1 (client-side PDF export), `nodemailer` 8 → 11.4.1 (contact form transport: MIME/addressparser header-injection and SMTP reply-parsing DoS fixes), `next` 16.4.5 → 16.5.3 with `eslint-config-next` and `@next/third-parties` aligned to it. Tooling upgraded off the vulnerable `vitest` 2 / `vite` chain to `vitest` 5.1.2 + `vite` 8.4.6, and `esbuild` is now an explicit devDependency (it is a peer of `@serwist/turbopack` and was previously only present by accident through vitest).
 - Added a `semver` npm `override` (7.8.6) for `@serwist/next` and `@serwist/turbopack`, which pin the ReDoS-affected 7.8.5 exactly; both remain on their latest release.

@@ -1,9 +1,8 @@
 import type {Metadata, Viewport} from "next";
-import { headers } from "next/headers";
 import { buildHreflang } from "@/app/lib/seo";
 import {Geist, Geist_Mono, Cinzel, Yeseva_One, Gentium_Plus} from "next/font/google";
 import {NextIntlClientProvider} from 'next-intl';
-import {getMessages} from 'next-intl/server';
+import {getMessages, setRequestLocale} from 'next-intl/server';
 import "../globals.css";
 import Sidebar from "@/app/components/organisms/Sidebar";
 import Header from "@/app/components/organisms/Header";
@@ -26,7 +25,7 @@ import ConsentDefault from "@/app/components/ConsentDefault";
 import { SerwistProvider } from "@serwist/turbopack/react";
 import {SeoJsonLd} from "@/app/components/atoms/SeoJsonLd";
 import {runStartupEnvCheck} from "@/app/lib/startupEnvCheck";
-import {Locale} from "@/i18n/config";
+import {locales, type Locale} from "@/i18n/config";
 import MainContent from "@/app/components/organisms/MainContent";
 import SidebarToggle from "@/app/components/atoms/SidebarToggle";
 
@@ -88,22 +87,22 @@ export const viewport: Viewport = {
     viewportFit: "cover",
 };
 
+// Prerendered pages are revalidated hourly: long enough to keep the CDN and
+// the Node process nearly idle, short enough that a deploy is never served
+// stale for long if the host caches HTML on s-maxage.
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+    return locales.map((locale) => ({ locale }));
+}
+
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
     const { locale } = await params;
-    // The middleware rewrites bare "/" to "/${defaultLocale}" internally so
-    // it can serve content without a redirect round-trip, but that means
-    // the resolved locale here is indistinguishable from an actual visit to
-    // "/en" unless we check for the header it sets. Self-canonicalizing to
-    // "/" in that case (instead of "/en") avoids a canonical pointing at a
-    // different URL than the one in the address bar — a URL that also
-    // happens to be one of the hreflang alternates below, which Lighthouse
-    // flags as an invalid canonical.
-    const isRewrittenFromRoot = (await headers()).get('x-rewritten-from-root') === '1';
-    const canonicalPath = isRewrittenFromRoot ? "/" : `/${locale}`;
+    const canonicalPath = `/${locale}`;
     return {
         metadataBase: new URL(siteUrl),
         title: "CRealizr | Dungeons & Dragons Toolkit",
@@ -152,6 +151,9 @@ export default async function LocaleLayout({
     params: Promise<{locale: string}>;
 }>) {
     const {locale} = await params;
+    // Opts this tree into static rendering: without it next-intl resolves the
+    // locale from a request header, which marks every page dynamic.
+    setRequestLocale(locale);
     const messages = await getMessages();
     runStartupEnvCheck();
 

@@ -1,10 +1,12 @@
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageSection } from "@/app/components/atoms/PageSection";
 import { PageHeader } from "@/app/components/atoms/PageHeader";
 import { DocSections, type DocSection } from "@/app/components/molecules/DocSections";
 import { CRTableToggle } from "./CRTableToggle";
 
-export default async function ScaleDocsPage() {
+export default async function ScaleDocsPage({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    setRequestLocale(locale);
     const t = await getTranslations("monsterScalerDocs");
     const sections = t.raw("sections") as DocSection[];
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -36,7 +36,17 @@ import {
 import type { CoverBenefit, HazardEffect } from "@/app/types/encounterLayout";
 import { AdvantagesPanel } from "@/app/components/molecules/AdvantagesPanel";
 
+// useSearchParams (via useEncounterBuilder) needs a Suspense boundary so the
+// page can still be prerendered at build time and served as static HTML.
 export default function CombatBalancerPage() {
+    return (
+        <Suspense fallback={<section className="glass-panel fantasy-border lg:rounded-none lg:border-x-0 lg:border-t-0 flex flex-col lg:h-[calc(100dvh-3.5rem)] xl:h-dvh" />}>
+            <CombatBalancer />
+        </Suspense>
+    );
+}
+
+function CombatBalancer() {
     const locale = useLocale();
     const t = useTranslations("encounterBuilder");
 
